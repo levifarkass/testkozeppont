@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TestKözéppont — Mennyire vagy kontrollban?</title>
+<meta name="description" content="4 teszt, amivel megnézheted, mennyire vagy kontrollban a tested fölött.">
+<meta property="og:title" content="Mennyire vagy kontrollban a tested fölött?">
+<meta property="og:description" content="4 teszt. Mindegyiknél csak pár dologra kell figyelned.">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F8F5F0;
+    --white: #FFFFFF;
+    --surface: #EFE8DD;
+    --border: #E6DDD0;
+    --text: #1C1410;
+    --muted: #7D6D60;
+    --accent: #2E2319;
+    --gold: #C4956A;
+    --gold-soft: rgba(196,149,106,0.14);
+    --green: #4A7C59;
+    --radius: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 2rem 1.5rem 5.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 520px; height: 520px;
+    right: -180px; top: -200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,106,0.35), transparent 65%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 360px; height: 360px;
+    left: -160px; bottom: -220px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,149,106,0.25);
+  }
+  .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .logo span { color: var(--gold); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(248,245,240,0.08);
+    border: 1px solid rgba(248,245,240,0.14);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(248,245,240,0.8);
+  }
+  .pill i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(196,149,106,0.25);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.1rem, 7vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin: 1.2rem 0 1.1rem;
+    letter-spacing: -0.5px;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+
+  .lead {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(248,245,240,0.78);
+    max-width: 500px;
+    line-height: 1.75;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .jump a {
+    text-decoration: none;
+    color: var(--bg);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(248,245,240,0.2);
+    transition: background .2s, border-color .2s;
+  }
+  .jump a:hover { background: rgba(248,245,240,0.08); border-color: var(--gold); }
+  .jump a b { color: var(--gold); font-weight: 700; margin-right: 0.3rem; }
+
+  /* ---------- TESTS ---------- */
+  .wrap { max-width: 680px; margin: -3.5rem auto 0; padding: 0 1.25rem 4rem; position: relative; z-index: 2; }
+
+  .test {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 2px rgba(28,20,16,0.04), 0 12px 32px -16px rgba(28,20,16,0.18);
+    scroll-margin-top: 1rem;
+  }
+
+  .test-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+  .test-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+    min-width: 2.2rem;
+  }
+  .test-kicker {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .test-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .steps { list-style: none; counter-reset: s; }
+  .steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 0.55rem 0 0.55rem 2.4rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    border-bottom: 1px dashed var(--border);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0; top: 0.6rem;
+    width: 1.5rem; height: 1.5rem;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps .hint { color: var(--muted); font-weight: 300; }
+
+  .if-fail {
+    margin-top: 1.1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(196,149,106,0.3);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .if-fail strong {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #9A6E45;
+    margin-bottom: 0.25rem;
+  }
+  .if-fail p + p { margin-top: 0.4rem; }
+
+  /* self-check */
+  .check {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  .check button {
+    flex: 1;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.8rem 0.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--accent);
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .check button:hover { border-color: var(--accent); }
+  .check button.on.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .check button.on.no { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* ---------- RESULT + CTA ---------- */
+  .result {
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+  .result::before {
+    content: "";
+    position: absolute;
+    width: 300px; height: 300px;
+    right: -120px; bottom: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,106,0.3), transparent 65%);
+  }
+  .result > * { position: relative; }
+
+  .score {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .score span {
+    width: 34px; height: 6px;
+    border-radius: 3px;
+    background: rgba(248,245,240,0.15);
+    transition: background .25s;
+  }
+  .score span.ok { background: var(--green); }
+  .score span.no { background: var(--gold); }
+
+  .result-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .result-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(248,245,240,0.75);
+    max-width: 420px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 1rem 2.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(196,149,106,0.8); }
+  .cta-meta {
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+    color: rgba(248,245,240,0.5);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2.5rem;
+  }
+  footer a { color: inherit; }
+
+  @media (min-width: 600px) {
+    .hero { padding: 2.5rem 2rem 6rem; }
+    .test { padding: 2rem 2rem 1.75rem; }
+    .result { padding: 2.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo">TestKözép<span>pont</span></div>
+    <div class="pill"><i></i>Kontroll-teszt · 4 gyakorlat</div>
+    <h1>Mennyire vagy <em>kontrollban</em> a tested fölött?</h1>
+    <p class="lead">4 teszt. Mindegyiknél csak pár dologra kell figyelned. Ha valamelyik nem megy, megtudod, hol érdemes fejlődnöd.</p>
+    <nav class="jump">
+      <a href="#t1"><b>1</b>Négykézláb</a>
+      <a href="#t2"><b>2</b>Hanyatt</a>
+      <a href="#t3"><b>3</b>Plank</a>
+      <a href="#t4"><b>4</b>Guggolás</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="test" id="t1" data-i="0">
+    <div class="test-head">
+      <div class="test-num">1</div>
+      <div>
+        <div class="test-kicker">Teszt</div>
+        <h2 class="test-title">Négykézláb, lebegő térddel</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Helyezkedj el négykézláb.</li>
+      <li>Csukló a váll alatt, térd a csípő alatt.</li>
+      <li>Állj lábujjhegyre, és emeld el a térded a talajtól 1 centire.</li>
+      <li>Most nyújtsd ki az ellentétes karodat és lábadat.</li>
+      <li>Aztán ugyanez a másik oldalra.</li>
+    </ol>
+    <div class="if-fail">
+      <strong>Ha nem megy</strong>
+      <p>A stabilizáló mélyizmaid alulműködnek, tehát a felszínes izmaid végzik a munkájukat.</p>
+    </div>
+    <div class="check"><button class="ok">Ment</button><button class="no">Nem ment</button></div>
+  </section>
+
+  <section class="test" id="t2" data-i="1">
+    <div class="test-head">
+      <div class="test-num">2</div>
+      <div>
+        <div class="test-kicker">Teszt</div>
+        <h2 class="test-title">Hanyatt, ellentétes kar-láb</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Feküdj hanyatt.</li>
+      <li>Emeld a karjaidat magad elé, mellső középtartásba.</li>
+      <li>Emeld fel a lábaidat úgy, hogy a csípőd és a térded 90 fokot zárjon be.</li>
+      <li>Nyújtsd ki egyszerre az ellentétes karodat és lábadat úgy, hogy a derekad végig a talajhoz szorítva maradjon.</li>
+      <li>Csak addig nyújts, ameddig a derekad lent tud maradni.</li>
+    </ol>
+    <div class="if-fail">
+      <strong>Ha nem megy</strong>
+      <p>Ha elemelkedik a derekad, nem elég stabil a törzsed.</p>
+    </div>
+    <div class="check"><button class="ok">Ment</button><button class="no">Nem ment</button></div>
+  </section>
+
+  <section class="test" id="t3" data-i="2">
+    <div class="test-head">
+      <div class="test-num">3</div>
+      <div>
+        <div class="test-kicker">Teszt</div>
+        <h2 class="test-title">Plank lábemeléssel</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Vegyél fel plank pozíciót.</li>
+      <li>Zárd össze a lapockáidat, és tartsd a medencédet neutrális helyzetben <span class="hint">(se nem homorítasz, se nem domborítasz)</span>.</li>
+      <li>Emeld fel váltva az egyik, aztán a másik lábadat úgy, hogy a lapockád és a medencéd végig ugyanígy maradjon.</li>
+    </ol>
+    <div class="if-fail">
+      <strong>Ha nem megy</strong>
+      <p>Ha szétnyílik a lapockád, a lapockazáró izmaid alulműködnek.</p>
+      <p>Ha nem tudod megtartani a medencét, érdemes lenne fejleszteni a core izomzatodat.</p>
+    </div>
+    <div class="check"><button class="ok">Ment</button><button class="no">Nem ment</button></div>
+  </section>
+
+  <section class="test" id="t4" data-i="3">
+    <div class="test-head">
+      <div class="test-num">4</div>
+      <div>
+        <div class="test-kicker">Teszt</div>
+        <h2 class="test-title">Guggolás 4 dologra figyelve</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Állj oldalt a tükör elé.</li>
+      <li>Állj lábujjhegyre, és érintsd össze a sarkaidat.</li>
+      <li>Körözd hátra a vállaidat, és húzd le őket. Így össze tudod zárni és le tudod szorítani a lapockáidat.</li>
+      <li>Billentsd hátra a medencédet.</li>
+      <li>Így guggolj le félig, és állj fel.</li>
+    </ol>
+    <div class="if-fail">
+      <strong>Ha nem megy</strong>
+      <p>Ha kimegy hátra a feneked, vagy nem tudod tartani a lapockáidat: a mélytámasz izmaid alulműködnek, emiatt nem kap elég stabilitást a törzsed.</p>
+    </div>
+    <div class="check"><button class="ok">Ment</button><button class="no">Nem ment</button></div>
+  </section>
+
+  <section class="result" id="eredmeny">
+    <div class="score"><span></span><span></span><span></span><span></span></div>
+    <div class="result-title" id="resTitle">Ha valamelyik nem ment…</div>
+    <p class="result-sub">Szerintem érdemes lenne beszélgetnünk. Ingyenes, 30 perces online konzultáció.</p>
+    <a class="cta-btn" href="https://calendly.com/testkozeppont/konzultacio" target="_blank" rel="noopener">Foglalj időpontot</a>
+    <div class="cta-meta">30 perc · online · ingyenes</div>
+  </section>
+
+  <footer>Farkas Levente · TestKözéppont Módszer · <a href="https://testkozeppont.hu">testkozeppont.hu</a></footer>
+</main>
+
+<script>
+  (function () {
+    var state = [null, null, null, null];
+    var bars = document.querySelectorAll('.score span');
+    var title = document.getElementById('resTitle');
+
+    function render() {
+      var answered = 0, failed = 0;
+      state.forEach(function (v, i) {
+        bars[i].className = v === null ? '' : v;
+        if (v !== null) answered++;
+        if (v === 'no') failed++;
+      });
+      if (answered === 0) title.textContent = 'Ha valamelyik nem ment…';
+      else if (failed === 0 && answered === 4) title.textContent = 'Mind a 4 ment.';
+      else if (failed === 0) title.textContent = answered + '/4 ment eddig.';
+      else title.textContent = failed + ' teszt nem ment.';
+    }
+
+    document.querySelectorAll('.test').forEach(function (card) {
+      var i = +card.dataset.i;
+      card.querySelectorAll('.check button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.classList.contains('ok') ? 'ok' : 'no';
+          state[i] = state[i] === val ? null : val;
+          card.querySelectorAll('.check button').forEach(function (b) { b.classList.remove('on'); });
+          if (state[i]) btn.classList.add('on');
+          render();
+        });
+      });
+    });
+  })();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "135c4f1d82bb4e83a8ce6c56502dc7df"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
