@@ -429,8 +429,8 @@
 
   <section class="result" id="eredmeny">
     <div class="score"><span></span><span></span><span></span><span></span></div>
-    <div class="result-title" id="resTitle">Ha valamelyik nem ment…</div>
-    <p class="result-sub">Szerintem érdemes lenne beszélgetnünk. Ingyenes, 30 perces online konzultáció.</p>
+    <div class="result-title" id="resTitle">Hogy ment?</div>
+    <p class="result-sub" id="resSub">Ha szeretnél konzultálni, itt tudsz időpontot foglalni. Ingyenes, 30 perces online beszélgetés.</p>
     <a class="cta-btn" href="https://calendly.com/testkozeppont/konzultacio" target="_blank" rel="noopener">Foglalj időpontot</a>
     <div class="cta-meta">30 perc · online · ingyenes</div>
   </section>
@@ -443,6 +443,7 @@
     var state = [null, null, null, null];
     var bars = document.querySelectorAll('.score span');
     var title = document.getElementById('resTitle');
+    var sub = document.getElementById('resSub');
 
     function render() {
       var answered = 0, failed = 0;
@@ -451,10 +452,20 @@
         if (v !== null) answered++;
         if (v === 'no') failed++;
       });
-      if (answered === 0) title.textContent = 'Ha valamelyik nem ment…';
-      else if (failed === 0 && answered === 4) title.textContent = 'Mind a 4 ment.';
-      else if (failed === 0) title.textContent = answered + '/4 ment eddig.';
-      else title.textContent = failed + ' teszt nem ment.';
+      var NEUTRAL = 'Ha szeretnél konzultálni, itt tudsz időpontot foglalni. Ingyenes, 30 perces online beszélgetés.';
+      if (failed > 0) {
+        title.textContent = failed + ' teszt nem ment.';
+        sub.textContent = 'Szerintem érdemes lenne beszélgetnünk. Ingyenes, 30 perces online konzultáció.';
+      } else if (answered === 4) {
+        title.textContent = 'Mind a 4 teszt ment.';
+        sub.textContent = 'Szép, jó kontrollban vagy a tested fölött. Ha mégis szeretnél valamit átbeszélni, itt tudsz időpontot foglalni.';
+      } else if (answered > 0) {
+        title.textContent = answered + '/4 ment eddig.';
+        sub.textContent = NEUTRAL;
+      } else {
+        title.textContent = 'Hogy ment?';
+        sub.textContent = NEUTRAL;
+      }
     }
 
     document.querySelectorAll('.test').forEach(function (card) {
