@@ -27,3 +27,8 @@ rossz.png
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Lezárt projektek – helyben megvannak, a repóba nem kellenek
+*elle*
+supabase/
+workshop-*.html
