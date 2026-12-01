@@ -1,0 +1,29 @@
+# Ez a repó a weboldalt szolgálja ki (GitHub Pages) – ide csak az kerüljön, ami nyilvános lehet.
+# Ami már fent van, azt ez a fájl NEM veszi le; csak az új fájlokat szűri.
+# Kivételesen mégis kell valami innen? -> git add -f <fájl>
+
+# Claude / agent beállítások és kimenetek
+.claude/
+.instagram-agent/
+CLAUDE.md
+Claude outputs/
+instagram/
+instagram-skills/
+
+# Belső jegyzetek, scriptek, interjúk, tervek
+scriptek/
+*.md
+*.txt
+!robots.txt
+
+# Belső ajánlatok, munkafájlok
+solar_kit_proposal.*
+rossz.png
+
+# Nyers videók (nagyok, a weboldal a tömörített .mp4-et használja)
+*.mov
+
+# Rendszerfájlok
+Thumbs.db
+desktop.ini
+.DS_Store
